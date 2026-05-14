@@ -153,7 +153,7 @@ const TIERS = [
 
 function Slide2() {
   return (
-    <SlideShell portrait>
+    <SlideShell portrait={drRenato2}>
       <motion.div variants={rise} className="flex items-center justify-between">
         <Eyebrow>Posicionamento Invisalign</Eyebrow>
         <span className="text-[0.65rem] uppercase tracking-[0.4em] text-muted-foreground">02 / 05</span>
@@ -347,7 +347,7 @@ function Slide4() {
 
 function Slide5() {
   return (
-    <SlideShell bg={bgHero} portrait>
+    <SlideShell bg={bgHero} portrait={drRenato3}>
       <motion.div variants={rise} className="flex items-center justify-between">
         <span className="font-serif text-sm italic text-primary">Instituto Mazon &amp; Bigliazzi</span>
         <span className="text-[0.65rem] uppercase tracking-[0.4em] text-muted-foreground">05 / 05 — Encerramento</span>
