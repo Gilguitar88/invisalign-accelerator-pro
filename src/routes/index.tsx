@@ -96,7 +96,7 @@ const PILLARS = [
 
 function Slide1() {
   return (
-    <SlideShell bg={bgHero}>
+    <SlideShell bg={bgHero} portrait>
       <motion.div variants={rise} className="flex items-center justify-between">
         <span className="font-serif text-sm italic tracking-wide text-primary">Instituto Mazon &amp; Bigliazzi</span>
         <span className="text-[0.65rem] uppercase tracking-[0.4em] text-muted-foreground">01 / 05 — O Curso</span>
@@ -149,7 +149,7 @@ const TIERS = [
 
 function Slide2() {
   return (
-    <SlideShell>
+    <SlideShell portrait>
       <motion.div variants={rise} className="flex items-center justify-between">
         <Eyebrow>Posicionamento Invisalign</Eyebrow>
         <span className="text-[0.65rem] uppercase tracking-[0.4em] text-muted-foreground">02 / 05</span>
