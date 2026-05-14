@@ -214,46 +214,50 @@ const LEARNS = [
 function Slide3() {
   return (
     <SlideShell>
-      <div className="grid h-full grid-cols-12 gap-10">
-        <motion.div variants={rise} className="col-span-5 relative overflow-hidden rounded-sm">
-          <img src={alignerImg} alt="Alinhador Invisalign" className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-          <div className="absolute bottom-6 left-6 right-6">
-            <p className="font-serif text-sm italic text-primary">— A peça —</p>
-            <p className="mt-1 font-serif text-2xl font-light leading-tight">
-              Onde a técnica encontra a estratégia.
+      <motion.div variants={rise} className="flex items-center justify-between">
+        <Eyebrow>O Diferencial do Aluno</Eyebrow>
+        <span className="text-[0.65rem] uppercase tracking-[0.4em] text-muted-foreground">03 / 05</span>
+      </motion.div>
+
+      <motion.h2
+        variants={rise}
+        className="mt-12 max-w-5xl font-serif text-6xl font-light leading-[1.05] md:text-7xl"
+      >
+        Não formamos<br />
+        <span className="italic text-gold-gradient">operadores de caixa.</span>
+      </motion.h2>
+
+      <motion.p
+        variants={rise}
+        className="mt-8 max-w-2xl text-lg font-light leading-relaxed text-muted-foreground"
+      >
+        Formamos profissionais que dominam técnica, conversão e estratégia financeira —
+        em um único método.
+      </motion.p>
+
+      <motion.div
+        variants={stagger}
+        className="mt-14 grid flex-1 grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-3"
+      >
+        {LEARNS.map((l, i) => (
+          <motion.div key={l.t} variants={rise} className="border-t border-primary/25 pt-5">
+            <div className="flex items-baseline gap-3">
+              <span className="font-serif text-xs italic text-primary">0{i + 1}</span>
+              <h4 className="text-base font-medium tracking-wide text-foreground">{l.t}</h4>
+            </div>
+            <p className="mt-3 pl-7 text-sm font-light leading-relaxed text-muted-foreground">
+              {l.d}
             </p>
-          </div>
-        </motion.div>
-
-        <div className="col-span-7 flex flex-col">
-          <motion.div variants={rise} className="flex items-center justify-between">
-            <Eyebrow>O Diferencial do Aluno</Eyebrow>
-            <span className="text-[0.65rem] uppercase tracking-[0.4em] text-muted-foreground">03 / 05</span>
           </motion.div>
+        ))}
+      </motion.div>
 
-          <motion.h2 variants={rise} className="mt-8 font-serif text-5xl font-light leading-tight">
-            Não formamos<br />
-            <span className="italic text-gold-gradient">operadores de caixa.</span>
-          </motion.h2>
-
-          <motion.div variants={stagger} className="mt-10 grid grid-cols-2 gap-x-8 gap-y-7">
-            {LEARNS.map((l, i) => (
-              <motion.div key={l.t} variants={rise} className="border-t border-primary/25 pt-4">
-                <div className="flex items-baseline gap-3">
-                  <span className="font-serif text-xs italic text-primary">0{i + 1}</span>
-                  <h4 className="text-base font-medium tracking-wide text-foreground">{l.t}</h4>
-                </div>
-                <p className="mt-2 pl-7 text-sm font-light leading-relaxed text-muted-foreground">{l.d}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <motion.p variants={rise} className="mt-auto pt-10 font-serif text-lg italic text-foreground/85">
-            "Cada aluno sai com método — não com truques."
-          </motion.p>
-        </div>
-      </div>
+      <motion.p
+        variants={rise}
+        className="mt-12 max-w-3xl border-l-2 border-primary/60 pl-6 font-serif text-xl italic text-foreground/85"
+      >
+        "Cada aluno sai com método — não com truques."
+      </motion.p>
     </SlideShell>
   );
 }
