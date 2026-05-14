@@ -343,7 +343,7 @@ function Slide4() {
 
 function Slide5() {
   return (
-    <SlideShell bg={bgHero}>
+    <SlideShell bg={bgHero} portrait>
       <motion.div variants={rise} className="flex items-center justify-between">
         <span className="font-serif text-sm italic text-primary">Instituto Mazon &amp; Bigliazzi</span>
         <span className="text-[0.65rem] uppercase tracking-[0.4em] text-muted-foreground">05 / 05 — Encerramento</span>
