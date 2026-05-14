@@ -4,6 +4,8 @@ import { AnimatePresence, motion, type Variants } from "framer-motion";
 import bgHero from "@/assets/bg-hero.jpg";
 import patternImg from "@/assets/pattern.jpg";
 import drRenato from "@/assets/dr-renato.jpg";
+import drRenato2 from "@/assets/dr-renato-2.jpg";
+import drRenato3 from "@/assets/dr-renato-3.jpg";
 
 export const Route = createFileRoute("/")({ component: PresentationPage });
 
@@ -42,8 +44,10 @@ function SlideShell({
 }: {
   children: React.ReactNode;
   bg?: string;
-  portrait?: boolean;
+  portrait?: string | boolean;
 }) {
+  const portraitSrc =
+    typeof portrait === "string" ? portrait : portrait ? drRenato : null;
   return (
     <motion.section
       variants={slideVariants}
@@ -58,17 +62,17 @@ function SlideShell({
           <div className="absolute inset-0 bg-gradient-to-br from-background via-background/85 to-background" />
         </div>
       )}
-      {portrait && (
+      {portraitSrc && (
         <div className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[55%] md:block">
           <img
-            src={drRenato}
+            src={portraitSrc}
             alt=""
-            className="h-full w-full object-cover object-right opacity-[0.12]"
+            className="h-full w-full object-cover object-right opacity-[0.13]"
             style={{
               maskImage:
-                "linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%)",
+                "linear-gradient(to left, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 95%)",
               WebkitMaskImage:
-                "linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%)",
+                "linear-gradient(to left, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 95%)",
             }}
           />
           <div className="absolute inset-0 bg-gradient-to-l from-transparent via-background/30 to-background" />
@@ -149,7 +153,7 @@ const TIERS = [
 
 function Slide2() {
   return (
-    <SlideShell portrait>
+    <SlideShell portrait={drRenato2}>
       <motion.div variants={rise} className="flex items-center justify-between">
         <Eyebrow>Posicionamento Invisalign</Eyebrow>
         <span className="text-[0.65rem] uppercase tracking-[0.4em] text-muted-foreground">02 / 05</span>
@@ -343,7 +347,7 @@ function Slide4() {
 
 function Slide5() {
   return (
-    <SlideShell bg={bgHero} portrait>
+    <SlideShell bg={bgHero} portrait={drRenato3}>
       <motion.div variants={rise} className="flex items-center justify-between">
         <span className="font-serif text-sm italic text-primary">Instituto Mazon &amp; Bigliazzi</span>
         <span className="text-[0.65rem] uppercase tracking-[0.4em] text-muted-foreground">05 / 05 — Encerramento</span>
