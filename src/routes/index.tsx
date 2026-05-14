@@ -44,8 +44,10 @@ function SlideShell({
 }: {
   children: React.ReactNode;
   bg?: string;
-  portrait?: boolean;
+  portrait?: string | boolean;
 }) {
+  const portraitSrc =
+    typeof portrait === "string" ? portrait : portrait ? drRenato : null;
   return (
     <motion.section
       variants={slideVariants}
@@ -60,17 +62,17 @@ function SlideShell({
           <div className="absolute inset-0 bg-gradient-to-br from-background via-background/85 to-background" />
         </div>
       )}
-      {portrait && (
+      {portraitSrc && (
         <div className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[55%] md:block">
           <img
-            src={drRenato}
+            src={portraitSrc}
             alt=""
-            className="h-full w-full object-cover object-right opacity-[0.12]"
+            className="h-full w-full object-cover object-right opacity-[0.13]"
             style={{
               maskImage:
-                "linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%)",
+                "linear-gradient(to left, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 95%)",
               WebkitMaskImage:
-                "linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%)",
+                "linear-gradient(to left, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 95%)",
             }}
           />
           <div className="absolute inset-0 bg-gradient-to-l from-transparent via-background/30 to-background" />
