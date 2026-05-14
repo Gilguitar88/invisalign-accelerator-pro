@@ -35,7 +35,15 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-function SlideShell({ children, bg }: { children: React.ReactNode; bg?: string }) {
+function SlideShell({
+  children,
+  bg,
+  portrait,
+}: {
+  children: React.ReactNode;
+  bg?: string;
+  portrait?: boolean;
+}) {
   return (
     <motion.section
       variants={slideVariants}
@@ -50,7 +58,26 @@ function SlideShell({ children, bg }: { children: React.ReactNode; bg?: string }
           <div className="absolute inset-0 bg-gradient-to-br from-background via-background/85 to-background" />
         </div>
       )}
-      <motion.div variants={stagger} className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col px-12 py-14 md:px-20 md:py-20">
+      {portrait && (
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[55%] md:block">
+          <img
+            src={drRenato}
+            alt=""
+            className="h-full w-full object-cover object-right opacity-[0.12]"
+            style={{
+              maskImage:
+                "linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%)",
+              WebkitMaskImage:
+                "linear-gradient(to left, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 95%)",
+            }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-l from-transparent via-background/30 to-background" />
+        </div>
+      )}
+      <motion.div
+        variants={stagger}
+        className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col px-12 py-14 md:px-20 md:py-20"
+      >
         {children}
       </motion.div>
     </motion.section>
