@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import bgHero from "@/assets/bg-hero.jpg";
-import alignerImg from "@/assets/aligner.jpg";
 import patternImg from "@/assets/pattern.jpg";
+import drRenato from "@/assets/dr-renato.jpg";
 
 export const Route = createFileRoute("/")({ component: PresentationPage });
 
