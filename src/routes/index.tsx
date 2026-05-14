@@ -4,6 +4,8 @@ import { AnimatePresence, motion, type Variants } from "framer-motion";
 import bgHero from "@/assets/bg-hero.jpg";
 import patternImg from "@/assets/pattern.jpg";
 import drRenato from "@/assets/dr-renato.jpg";
+import drRenato2 from "@/assets/dr-renato-2.jpg";
+import drRenato3 from "@/assets/dr-renato-3.jpg";
 
 export const Route = createFileRoute("/")({ component: PresentationPage });
 
